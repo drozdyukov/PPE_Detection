@@ -18,6 +18,9 @@ ppe-export-labels = "ppe_detection.annotations:main"
 [tool.poetry.group.dev.dependencies]
 ruff = "0.17.6"
 pre-commit = ">=4,<5"
+pytest = ">=8.4,<10"
+pytest-cov = ">=7,<8"
+httpx2 = ">=2,<3"
 
 [tool.ruff]
 target-version = "py312"

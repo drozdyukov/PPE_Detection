@@ -1,5 +1,7 @@
 # PPE Detection
 
+[![CI](https://github.com/drozdyukov/PPE_Detection/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/drozdyukov/PPE_Detection/actions/workflows/ci.yml)
+
 Локальный учебный проект для распознавания видимых средств индивидуальной защиты. Классы в порядке исходной разметки: перчатки, жилет, очки, каска, маска и защитная обувь. Результат детекции описывает видимые объекты и сам по себе не подтверждает нарушение.
 
 ## Материалы для сдачи
@@ -181,6 +183,17 @@ poetry run ppe-scheduler remove
 Если проект лежит в «Документах», macOS может запросить доступ для Python. Разрешение выдаётся в системном диалоге или через настройки конфиденциальности macOS. До этого LaunchAgent может быть зарегистрирован, а его состояние в приложении будет «Служба не запущена». Если Python пропускает скрытый `ppe_detection.pth` в редактируемой установке, соберите wheel командой `poetry build --format wheel` и установите его в то же окружение командой `poetry run python -m pip install --force-reinstall --no-deps dist/ppe_detection-0.1.0-py3-none-any.whl`.
 
 Документация платформ: [launchd](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html), [systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html), [Windows Task Scheduler](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create).
+
+## Автоматические проверки
+
+```sh
+poetry run pre-commit run --all-files
+poetry run pytest -q
+```
+
+Pytest проверяет подготовку данных, версии разметки, пороги подключения модели, расписание и HTTP API. Тесты работают на небольших искусственных примерах и временных файлах. Для их запуска не нужны датасет PPE, веса или GPU.
+
+GitHub Actions запускает pre-commit и pytest отдельными заданиями на Ubuntu с Python 3.12 при push в `main` или `feature/**`, при pull request в `main` и вручную на вкладке Actions. Отчёты pytest и покрытия доступны в артефакте `pytest-reports`. Обучение и проверка качества реальной модели выполняются отдельными командами из этого README.
 
 ## Проверка воспроизводимости
 
