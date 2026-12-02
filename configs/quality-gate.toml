@@ -1,0 +1,12 @@
+schema_version = 1
+evaluation_split = "val"
+image_size = 320
+max_p95_ms = 50.0
+
+[first_model]
+min_map50_95 = 0.25
+min_ap50_95_each_class = 0.08
+
+[replacement]
+min_map50_95_gain = 0.01
+max_ap50_95_drop_each_class = 0.02

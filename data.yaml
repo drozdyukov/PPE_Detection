@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 6
+names: ['Gloves', 'Vest', 'goggles', 'helmet', 'mask', 'safety_shoe']
+
+roboflow:
+  workspace: tanish-y7iqo
+  project: ppe-detection_data-adcya
+  version: 3
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/tanish-y7iqo/ppe-detection_data-adcya/dataset/3

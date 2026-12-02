@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPE Detection</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">PPE<span>.</span></a>
+      <nav class="top-nav" aria-label="Разделы"><a href="/" aria-current="page">Распознавание</a><a href="/annotate.html">Разметка</a><a href="/training.html">Обучение</a><a href="/schedule.html">Планировщик</a></nav>
+      <span class="model" id="model" role="status">Подключение модели…</span>
+    </div>
+  </header>
+  <main>
+    <h1>Распознавание СИЗ</h1>
+    <p class="intro">Загрузите фото или включите веб-камеру. Модель выделит видимые средства защиты.</p>
+    <div class="workspace">
+      <aside class="card controls" aria-label="Управление распознаванием">
+        <h2>Источник</h2>
+        <div class="switch" aria-label="Режим распознавания">
+          <button type="button" id="photo-mode" aria-pressed="true">Фото</button>
+          <button type="button" id="camera-mode" aria-pressed="false">Веб-камера</button>
+        </div>
+        <section id="photo-controls" aria-label="Загрузка фотографии">
+          <label for="file">Фотография</label>
+          <input type="file" id="file" accept="image/jpeg,image/png">
+          <small>JPEG или PNG, до 12 МиБ</small>
+          <button class="primary" type="button" id="detect" disabled>Распознать фото</button>
+        </section>
+        <section id="camera-controls" aria-label="Управление камерой" hidden>
+          <button class="primary" type="button" id="start" disabled>Включить камеру</button>
+          <button class="secondary" type="button" id="stop" disabled>Остановить</button>
+        </section>
+        <div class="threshold">
+          <label for="confidence">Порог уверенности</label>
+          <output id="confidence-value" for="confidence">25 %</output>
+          <input type="range" id="confidence" min="5" max="95" step="1" value="25">
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="card view" aria-labelledby="frame-title">
+        <div class="view-head"><h2 id="frame-title">Кадр</h2><span id="frame-status">Ожидание фото</span></div>
+        <div class="stage">
+          <p id="empty">Выберите фотографию</p>
+          <canvas id="result" aria-label="Кадр с рамками обнаруженных СИЗ" hidden></canvas>
+          <video id="stream" muted playsinline hidden></video>
+        </div>
+        <div class="results">
+          <div class="view-head"><h2>Обнаруженные СИЗ</h2><output id="count" aria-label="Всего объектов">0</output></div>
+          <table id="detection-table" hidden>
+            <thead><tr><th scope="col">Класс</th><th scope="col">Уверенность</th></tr></thead>
+            <tbody id="detections"></tbody>
+          </table>
+          <p id="no-results">Результаты появятся после распознавания.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

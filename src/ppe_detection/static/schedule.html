@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Планировщик — PPE Detection</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/schedule.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">PPE<span>.</span></a>
+      <nav class="top-nav" aria-label="Разделы"><a href="/">Распознавание</a><a href="/annotate.html">Разметка</a><a href="/training.html">Обучение</a><a href="/schedule.html" aria-current="page">Планировщик</a></nav>
+    </div>
+  </header>
+  <main>
+    <h1>Планировщик</h1>
+    <p class="intro">Фоновая служба проверяет новые подтверждённые фото и запускает переобучение по расписанию.</p>
+    <div class="workspace">
+      <aside class="card controls training-controls">
+        <h2>Расписание проверки</h2>
+        <form id="schedule-form">
+          <label for="weekday">День недели</label>
+          <select id="weekday">
+            <option value="0">Понедельник</option><option value="1">Вторник</option>
+            <option value="2">Среда</option><option value="3">Четверг</option>
+            <option value="4">Пятница</option><option value="5">Суббота</option>
+            <option value="6">Воскресенье</option>
+          </select>
+          <label for="time">Время</label><input id="time" type="time" required>
+          <label for="timezone">Часовой пояс</label><input id="timezone" type="text" required maxlength="100">
+          <label for="minimum">Минимум новых фото</label><input id="minimum" type="number" min="1" max="100000" required>
+          <button class="primary" type="submit" id="save-schedule" disabled>Сохранить</button>
+        </form>
+        <p id="message" role="status"></p>
+      </aside>
+
+      <section class="card view" aria-labelledby="scheduler-title">
+        <div class="view-head"><h2 id="scheduler-title">Фоновая служба</h2><span id="scheduler-status">Загрузка…</span></div>
+        <dl class="schedule-summary">
+          <div><dt>Следующая проверка</dt><dd id="next-check">—</dd></div>
+          <div><dt>Последнее событие</dt><dd id="last-event">—</dd></div>
+        </dl>
+        <div class="results">
+          <h2>История проверок</h2>
+          <p id="history-empty">Проверок пока нет.</p>
+          <table id="history-table" hidden>
+            <thead><tr><th scope="col">Время</th><th scope="col">Результат</th></tr></thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

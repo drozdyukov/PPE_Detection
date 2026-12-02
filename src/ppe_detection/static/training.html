@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обучение — PPE Detection</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/training.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">PPE<span>.</span></a>
+      <nav class="top-nav" aria-label="Разделы"><a href="/">Распознавание</a><a href="/annotate.html">Разметка</a><a href="/training.html" aria-current="page">Обучение</a><a href="/schedule.html">Планировщик</a></nav>
+    </div>
+  </header>
+  <main>
+    <h1>Обучение модели</h1>
+    <p class="intro">Распознавание будет приостановлено до окончания запуска. Весами можно пользоваться после проверки качества.</p>
+    <div class="workspace">
+      <aside class="card controls training-controls">
+        <h2>Параметры</h2>
+        <form id="job-form">
+          <label for="epochs">Эпохи</label>
+          <input id="epochs" type="number" min="1" max="300" value="12" required>
+          <label for="batch">Размер батча</label>
+          <input id="batch" type="number" min="1" max="128" value="4" required>
+          <label class="pilot-option"><input id="pilot" type="checkbox"> Пробный запуск</label>
+          <small id="pilot-hint" hidden>512 фото для обучения. Полученные веса доступны для оценки.</small>
+          <button class="primary" id="start-job" type="submit" disabled>Обучить модель</button>
+          <button class="secondary" id="cancel-job" type="button" disabled>Остановить</button>
+        </form>
+        <p id="message" role="status"></p>
+      </aside>
+
+      <section class="card view" aria-labelledby="job-title">
+        <div class="view-head"><h2 id="job-title">Запуск</h2><span id="active-model"></span></div>
+        <p id="job-phase">Загрузка состояния…</p>
+        <progress id="epoch-progress" aria-label="Выполненные эпохи" hidden></progress>
+        <p id="epoch-count" hidden></p>
+        <ul id="reasons" hidden></ul>
+        <div id="metrics" hidden>
+          <h2>Оценка на валидационной выборке</h2>
+          <p id="summary-metrics"></p>
+          <table>
+            <thead><tr><th scope="col">Класс</th><th scope="col">AP@0.50:0.95</th></tr></thead>
+            <tbody id="per-class"></tbody>
+          </table>
+        </div>
+        <h2 class="journal-title">Журнал</h2>
+        <pre id="job-log" tabindex="0">Записей пока нет.</pre>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

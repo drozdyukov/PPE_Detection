@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разметка — PPE Detection</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/annotate.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">PPE<span>.</span></a>
+      <nav class="top-nav" aria-label="Разделы"><a href="/">Распознавание</a><a href="/annotate.html" aria-current="page">Разметка</a><a href="/training.html">Обучение</a><a href="/schedule.html">Планировщик</a></nav>
+    </div>
+  </header>
+  <main>
+    <h1>Разметка СИЗ</h1>
+    <p class="intro">Отметьте все видимые СИЗ на фотографии и подтвердите разметку для обучения.</p>
+    <div class="workspace">
+      <aside class="card controls annotation-controls" aria-label="Управление разметкой">
+        <h2>Фотографии</h2>
+        <label for="upload">Добавить фото</label>
+        <input type="file" id="upload" accept="image/jpeg,image/png">
+        <label for="samples">Сохранённые фото</label>
+        <select id="samples"><option value="">Выберите фото</option></select>
+        <button type="button" class="secondary reload-photo" id="reload" disabled>Обновить фото</button>
+        <div class="annotation-actions">
+          <label for="class">Класс рамки</label>
+          <select id="class" disabled></select>
+          <button type="button" class="secondary" id="new-box" aria-pressed="false" disabled>Новая рамка</button>
+          <button type="button" class="secondary" id="remove" disabled>Удалить выбранную</button>
+          <button type="button" class="secondary" id="save" disabled>Сохранить черновик</button>
+          <label class="review">
+            <input id="reviewed" type="checkbox" disabled>
+            <span>Проверены все видимые СИЗ, включая фото без объектов</span>
+          </label>
+          <button type="button" class="primary" id="confirm" disabled>Подтвердить разметку</button>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </aside>
+
+      <section class="card view" aria-labelledby="frame-title">
+        <div class="view-head"><h2 id="frame-title">Фотография</h2><span id="frame-status">Фото не выбрано</span></div>
+        <div class="stage">
+          <p id="empty">Добавьте или выберите фотографию</p>
+          <canvas id="editor" aria-label="Область разметки" hidden></canvas>
+        </div>
+        <p class="editor-hint" id="hint" hidden>Протяните рамку на фото. Чтобы изменить рамку, выберите её, затем перетащите за крайний маркер или за саму рамку.</p>
+        <div class="results">
+          <div class="view-head"><h2>Рамки</h2><output id="count" aria-label="Число рамок">0</output></div>
+          <ol id="box-list" class="box-list"></ol>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
